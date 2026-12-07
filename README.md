@@ -51,33 +51,34 @@ It shows the distance of a random variable from its mean. It is calcualted as
 Developed by : PRADEEBA V
 Register Number : 212225040306
 ```python
-import numpy as np 
-L=[int(i) for i in input().split()] 
+import numpy as np
+L=[int(i) for i in input().split()]
 N=len(L)
-M=max(L)  
-x=list()
-f=list() 
-for i in range (M+1): 
-c = 0 
-for j in range(N): 
-if L[j]==i: 
-c=c+1 
-f.append(c) 
-x.append(i) 
-sf=np.sum(f) 
-p=list() 
-for i in range(M+1): 
-p.append(f[i]/sf)  
-mean=np.inner(x,p) 
-EX2=np.inner(np.square(x),p) 
-var=EX2-mean**2  
-SD=np.sqrt(var) 
-print("The Mean arrival rate is %.3f "%mean) 
-print("The Variance of arrival from feeder is %.3f "%var)  
-print("The Standard deviation of arrival from feeder is %.3F "%SD) 
+M=max(L)
+x=[]
+f=[]
+for i in range (M+1):
+    c = 0
+    for j in range(N):
+        if L[j]==i:
+            c=c+1
+    f.append(c)
+    x.append(i)
+Sf=np.sum(f)
+p=[]
+for i in range(M+1):
+    p.append(f[i]/Sf)
+mean=np.inner(x,p)
+Ex2=np.inner(np.square(x),p)
+var=Ex2-mean**2
+sd=np.sqrt(var)
+print(f"The Mean arrival rate is {mean:.3f} ")
+print(f"The Variance of arrival is {var:.3f}")
+print(f"The Standard deviation of arrival is {sd:.3f}")
 ```
 
 # Output : 
+<img width="506" height="82" alt="image" src="https://github.com/user-attachments/assets/ce2e31fa-5a7d-4612-b7ab-2991f6fb1e9c" />
 
 # Results :
 The mean and variance of arrivals of objects from feeder using probability distribution are calculated.
